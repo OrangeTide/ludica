@@ -233,6 +233,7 @@ lud_msdf_load(const char *path)
 		return 0;
 	}
 
+	lud_asset_fetch(path);
 	FILE *f = fopen(path, "rb");
 	if (!f) {
 		lud_err("Cannot open '%s'", path);

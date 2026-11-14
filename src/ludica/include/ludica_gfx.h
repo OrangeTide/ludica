@@ -222,6 +222,16 @@ int lud_texture_height(lud_texture_t tex);
 
 /* --- Image loading (requires stb_image.h) --- */
 
+/* Ensure an asset file is present in the local filesystem before it is
+ * opened with fopen/stbi_load.
+ *
+ * On desktop builds this is a no-op. On Emscripten it fetches the file
+ * from the same relative URL into the virtual filesystem (via
+ * emscripten_wget), so a later synchronous open succeeds. Already-present
+ * files are left untouched. Requires the program to be linked with
+ * -sASYNCIFY. Safe to call for any path that will be read from disk. */
+void lud_asset_fetch(const char *path);
+
 /* Load texture from a PNG/JPG/BMP/TGA file.
  * Returns zero-handle on failure. */
 lud_texture_t lud_load_texture(const char *path,

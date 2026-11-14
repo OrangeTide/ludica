@@ -296,6 +296,11 @@ create_textures(void)
 		lud_draw_progress(i, LOAD_STEP_COUNT, load_steps[i].label);
 
 		int chan;
+		lud_asset_fetch(load_steps[i].color);
+		lud_asset_fetch(load_steps[i].normal);
+		lud_asset_fetch(load_steps[i].roughness);
+		lud_asset_fetch(load_steps[i].ao);
+		lud_asset_fetch(load_steps[i].height);
 		images[i].color = stbi_load(load_steps[i].color, &w, &h, &chan, 3);
 		images[i].normal = stbi_load(load_steps[i].normal, &w, &h, &chan, 3);
 		images[i].roughness = stbi_load(load_steps[i].roughness, &w, &h, &chan, 1);

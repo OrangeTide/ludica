@@ -39,6 +39,7 @@ void main() {
 @fs portal_textured
 #version 300 es
 precision mediump float;
+precision highp sampler2DArray;
 in vec2 v_texcoord;
 in vec3 v_color;
 in vec3 v_tangent_light;

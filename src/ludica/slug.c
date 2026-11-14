@@ -278,7 +278,8 @@ lud_load_slug_font(const char *path)
 		return out;
 	}
 
-	/* Read file */
+	/* Read file (fetch into the VFS first on web builds) */
+	lud_asset_fetch(path);
 	FILE *f = fopen(path, "rb");
 	if (!f) {
 		lud_err("Cannot open '%s'", path);
