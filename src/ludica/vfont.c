@@ -170,11 +170,15 @@ lud_load_vfont(const char *path)
 		return out;
 	}
 
+	/* Fetch each candidate into the VFS before probing, so the
+	 * existence check works on web builds (no-op on desktop). */
 	snprintf(buf, sizeof(buf), "%s%s", path, first_ext);
+	lud_asset_fetch(buf);
 	if (file_exists(buf))
 		return lud_load_vfont(buf);
 
 	snprintf(buf, sizeof(buf), "%s%s", path, second_ext);
+	lud_asset_fetch(buf);
 	if (file_exists(buf))
 		return lud_load_vfont(buf);
 
