@@ -122,6 +122,18 @@ void pic_lower_irq(pic_t *pic, int irq)
 	pic->irr &= ~(1 << irq);
 }
 
+/*
+ * Acknowledge the highest-priority pending interrupt and return its vector, or
+ * -1 if none can be delivered.
+ */
+int pic_acknowledge(struct lilpc *pc)
+{
+    int vec = pic_get_interrupt(&pc->pic);
+    if (vec < 0)
+        return -1;
+    return vec;
+}
+
 int pic_get_interrupt(pic_t *pic)
 {
 	/* find highest priority unmasked, non-in-service request */

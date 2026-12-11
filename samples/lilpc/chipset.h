@@ -34,6 +34,7 @@ typedef struct pic {
 void pic_init(pic_t *pic, struct lilpc *pc);
 void pic_raise_irq(pic_t *pic, int irq);
 void pic_lower_irq(pic_t *pic, int irq);
+int pic_acknowledge(struct lilpc *pc);
 int pic_get_interrupt(pic_t *pic);	/* returns vector or -1 */
 void pic_tick(pic_t *pic, struct lilpc *pc);
 
